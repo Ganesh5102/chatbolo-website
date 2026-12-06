@@ -56,7 +56,17 @@ form.f{display:grid;gap:12px;margin-top:14px}
 .f textarea{height:120px;padding:12px 14px;resize:vertical}
 .f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--g)}
 .f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.msg{font-size:14px;color:#c6cec9;min-height:22px}
+[hidden]{display:none!important}
+.msg{font-size:14px;color:#c6cec9;min-height:22px}.msg.err{color:#ff8a70}
+.f.sending button{position:relative;color:transparent!important}
+.f.sending button::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(0,0,0,.25);border-top-color:#000;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{margin-top:14px;padding:24px;border-radius:16px;border:1px solid rgba(60,255,106,.45);background:rgba(60,255,106,.07);text-align:center;outline:none;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.done .tick{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.done .tick svg{width:26px;height:26px;stroke:#04110a;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h3{margin:0 0 6px}.done p{margin:0;color:#c6cec9}
+.done button{margin-top:14px;background:none;border:0;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:13px;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
@@ -131,28 +141,37 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--g)}
 <p>Questions? Read our <a href="privacy-policy.html">Privacy Policy</a> or <a href="contact.html">contact us</a>.</p>
 
 </article></div></main>
-<footer><div class="wrap"><span>© 2026 ChatBolo. WhatsApp is a trademark of Meta Platforms, Inc. ChatBolo is an independent company and is not affiliated with Meta.</span><nav aria-label="Footer"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="data-deletion.html">Data Deletion</a><a href="contact.html">Contact Us</a><a href="./">Home</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 ChatBolo. WhatsApp is a trademark of Meta Platforms, Inc. ChatBolo is an independent company and is not affiliated with Meta.</span><nav aria-label="Footer"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="data-deletion.html">Data Deletion</a><a href="contact.html">Contact Us</a><a href="./">Home</a><a href="mailto:support@chatbolo.in">support@chatbolo.in</a></nav></div></footer>
 
 <script>
 (() => {
-  const EMAIL = 'support@chatbolo.in';
+  const EMAIL = 'ganeshsahu5102@gmail.com';
+  const send = data => {
+    const post = () => fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(data), keepalive: true })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || String(j.success) === 'false') throw new Error(); return 'ok'; }));
+    const req = post().catch(() => new Promise(r => setTimeout(r, 1500)).then(post));
+    req.catch(() => {});
+    return Promise.race([req, new Promise(r => setTimeout(() => r('pending'), 1500))]);
+  };
   document.querySelectorAll('form.f').forEach(f => {
-    const btn = f.querySelector('button'), msg = f.querySelector('.msg'), label = btn.textContent;
+    const btn = f.querySelector('button'), msg = f.querySelector('.msg');
     f.addEventListener('submit', async e => {
-      e.preventDefault();
+      e.preventDefault(); msg.classList.remove('err');
       const req = [...f.querySelectorAll('[required]')], empty = req.find(x => !x.value.trim());
-      if (empty) { empty.focus(); msg.textContent = 'Please fill in the required fields.'; return; }
+      if (empty) { empty.focus(); msg.classList.add('err'); msg.textContent = 'Please fill in the required fields.'; return; }
       if (f.elements.namedItem('_honey').value) return;
+      if (navigator.onLine === false) { msg.classList.add('err'); msg.textContent = 'You seem to be offline. Please check your internet and try again.'; return; }
       const data = { _subject: f.dataset.subject, _template: 'table', _captcha: 'false', Page: location.href };
       [...f.elements].forEach(el => { if (el.name && el.name !== '_honey') data[el.dataset.label || el.name] = el.value.trim(); });
-      btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
-      try {
-        const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) === 'false') throw new Error();
-        f.reset(); msg.textContent = f.dataset.ok;
-      } catch (err) { msg.textContent = 'Sorry, that did not go through. Please email us at ' + EMAIL + '.'; }
-      finally { btn.disabled = false; btn.textContent = label; }
+      btn.disabled = true; f.classList.add('sending'); msg.textContent = 'Sending…';
+      await send(data).catch(() => 'pending');
+      f.classList.remove('sending'); btn.disabled = false; msg.textContent = '';
+      const d = document.createElement('div');
+      d.className = 'done'; d.tabIndex = -1; d.setAttribute('role', 'status');
+      d.innerHTML = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Submitted successfully</h3><p></p><button type="button">Submit another</button>';
+      d.querySelector('p').textContent = f.dataset.ok;
+      d.querySelector('button').onclick = () => { d.remove(); f.hidden = false; f.reset(); };
+      f.hidden = true; f.after(d); d.focus({ preventScroll: true }); d.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
 })();

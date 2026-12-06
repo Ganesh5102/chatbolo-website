@@ -56,7 +56,17 @@ form.f{display:grid;gap:12px;margin-top:14px}
 .f textarea{height:120px;padding:12px 14px;resize:vertical}
 .f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--g)}
 .f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.msg{font-size:14px;color:#c6cec9;min-height:22px}
+[hidden]{display:none!important}
+.msg{font-size:14px;color:#c6cec9;min-height:22px}.msg.err{color:#ff8a70}
+.f.sending button{position:relative;color:transparent!important}
+.f.sending button::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(0,0,0,.25);border-top-color:#000;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{margin-top:14px;padding:24px;border-radius:16px;border:1px solid rgba(60,255,106,.45);background:rgba(60,255,106,.07);text-align:center;outline:none;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.done .tick{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.done .tick svg{width:26px;height:26px;stroke:#04110a;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h3{margin:0 0 6px}.done p{margin:0;color:#c6cec9}
+.done button{margin-top:14px;background:none;border:0;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:13px;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
@@ -155,7 +165,7 @@ footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--g)}
 <div class="box"><p><b>Ganesh Sahu (sole proprietor), trading as ChatBolo</b><br>204, Vimal Yogesh Sadan, Ratabai Compound, Thane, Maharashtra 400604<br>Email: <a href="mailto:support@chatbolo.in">support@chatbolo.in</a><br>Phone: +91 75068 85458</p></div>
 
 </article></div></main>
-<footer><div class="wrap"><span>© 2026 ChatBolo. WhatsApp is a trademark of Meta Platforms, Inc. ChatBolo is an independent company and is not affiliated with Meta.</span><nav aria-label="Footer"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="data-deletion.html">Data Deletion</a><a href="contact.html">Contact Us</a><a href="./">Home</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 ChatBolo. WhatsApp is a trademark of Meta Platforms, Inc. ChatBolo is an independent company and is not affiliated with Meta.</span><nav aria-label="Footer"><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="data-deletion.html">Data Deletion</a><a href="contact.html">Contact Us</a><a href="./">Home</a><a href="mailto:support@chatbolo.in">support@chatbolo.in</a></nav></div></footer>
 
 </body>
 </html>

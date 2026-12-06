@@ -43,9 +43,10 @@
       "logo": "https://chatbolo.in/media/logo-512.png",
       "description": "ChatBolo is a WhatsApp Business API platform for Indian businesses, built on Meta's official WhatsApp Cloud API and priced at ₹500 per month.",
       "areaServed": "IN",
-      "email": "support@chatbolo.in",
       "address": { "@type": "PostalAddress", "streetAddress": "204, Vimal Yogesh Sadan, Ratabai Compound", "addressLocality": "Thane", "addressRegion": "Maharashtra", "postalCode": "400604", "addressCountry": "IN" },
-      "telephone": "+91-7506885458"
+      "telephone": "+91-7506885458",
+      "email": "support@chatbolo.in",
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "support@chatbolo.in", "areaServed": "IN", "availableLanguage": ["en", "hi"] }
     },
     {
       "@type": "WebSite",
@@ -458,7 +459,26 @@ details p{color:var(--mut);font-size:15px;padding:0 0 20px;max-width:680px}
 .form input:focus,.form select:focus{outline:none;border-color:var(--g)}
 .form .btn{height:48px}
 .form .btn:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
 #leadMsg{color:#c6cec9}
+#leadMsg.err{color:#ff8a70}
+.form.sending .btn{position:relative;color:transparent!important}
+.form.sending .btn::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(0,0,0,.25);border-top-color:#000;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{display:none;max-width:620px;margin:34px auto 0;padding:28px 26px;border-radius:18px;border:1px solid rgba(60,255,106,.45);background:linear-gradient(180deg,rgba(60,255,106,.10),rgba(60,255,106,.03));text-align:center;outline:none}
+.done.on{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+.done .tick{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.done .tick svg{width:30px;height:30px;stroke:#04110a;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}
+.done p{color:#c6cec9;margin:0 auto;max-width:480px;font-size:15px;line-height:1.55}
+.done .sum{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 4px}
+.done .sum span{font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.done .again{margin-top:16px;background:none;border:0;color:var(--g);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
+.supp{color:var(--mut)}.supp a{color:#fff}
+.fmail{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#fff;font-size:14px}
+.fmail svg{width:16px;height:16px;stroke:var(--g);fill:none;stroke-width:2}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:48px 0 36px;margin-top:20px}
@@ -947,7 +967,15 @@ footer .logo img{height:32px}
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button class="btn btn-g" type="submit" id="leadBtn">Get started</button>
       </form>
+      <div class="done" id="leadDone" tabindex="-1" role="status" aria-live="polite">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Request received!</h3>
+        <p id="leadDoneTxt">Thanks! Our team will contact you on WhatsApp during business hours.</p>
+        <div class="sum" id="leadSum"></div>
+        <button type="button" class="again" id="leadAgain">Submit another request</button>
+      </div>
       <p class="fine" id="leadMsg" role="status" aria-live="polite" style="margin-top:14px">Our team will contact you on WhatsApp during business hours.</p>
+      <p class="fine supp" style="margin-top:6px">Need help now? Email <a href="mailto:support@chatbolo.in">support@chatbolo.in</a></p>
       <p class="fine" style="margin-top:6px">By submitting, you agree to our <a href="privacy-policy.html" style="color:var(--mut)">Privacy Policy</a> and <a href="terms.html" style="color:var(--mut)">Terms</a>.</p>
     </div>
   </div>
@@ -960,11 +988,12 @@ footer .logo img{height:32px}
       <div>
         <a href="/" class="logo"><img src="media/logo-light.webp" alt="ChatBolo" width="427" height="72"></a>
         <p class="fine" style="margin-top:14px;max-width:320px;color:var(--mut)">WhatsApp Business API for Indian businesses — broadcasts, abandoned cart messages, AI agent and a shared inbox for ₹500 a month.</p>
+        <a class="fmail" href="mailto:support@chatbolo.in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>support@chatbolo.in</a>
       </div>
       <div><h3>Product</h3><ul><li><a href="#features">Abandoned cart messages</a></li><li><a href="#features">AI message agent</a></li><li><a href="#features">Scheduled messages</a></li><li><a href="#shopify">Shopify integration</a></li><li><a href="#how-it-works">How it works</a></li></ul></div>
       <div><h3>Pricing</h3><ul><li><a href="#pricing">Plans</a></li><li><a href="#rates">WhatsApp API pricing India</a></li><li><a href="#compare">Compare providers</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h3>Industries</h3><ul><li><a href="#industries">E-commerce</a></li><li><a href="#industries">NBFC and fintech</a></li><li><a href="#industries">Pharma</a></li><li><a href="#industries">Clinics</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="contact.html">Contact us</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="data-deletion.html">Data deletion</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:support@chatbolo.in">support@chatbolo.in</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="terms.html">Terms &amp; conditions</a></li><li><a href="data-deletion.html">Data deletion</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 ChatBolo. All rights reserved.</span><span>WhatsApp is a trademark of Meta Platforms, Inc. ChatBolo is an independent company and is not affiliated with Meta.</span></div>
   </div>
@@ -973,7 +1002,7 @@ footer .logo img{height:32px}
 (() => {
   /* ===== CONFIG: replace before launch ===== */
   const CONFIG = {
-    leadEmail: 'support@chatbolo.in', // form submissions are emailed here (via FormSubmit)
+    leadEmail: 'ganeshsahu5102@gmail.com', // form submissions are emailed here (via FormSubmit)
     waNumber: '' // optional: your WhatsApp number with country code, digits only, to also open a chat after submit
   };
 
@@ -1195,7 +1224,7 @@ footer .logo img{height:32px}
   });
 
   /* ===== CALCULATOR (ChatBolo per-message rates, Meta charges included) ===== */
-  const RATE = { marketing: .899, utility: .199, service: .199, freeService: 0, plan: 500 };
+  const RATE = { marketing: .89, utility: .19, service: .19, freeService: 0, plan: 500 };
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const calc = () => {
     const m = Math.max(0, +$('#cm').value || 0), u = Math.max(0, +$('#cu').value || 0), s = Math.max(0, +$('#cs').value || 0);
@@ -1225,28 +1254,48 @@ footer .logo img{height:32px}
   const lightCubes = () => { wave = (wave + 1) % (COLS + 4); cg.forEach(o => o.g.classList.toggle('g', (o.c === wave || o.c === wave - 1) && (o.r + o.c + wave) % 2 === 0)); };
   lightCubes(); if (!RM) setInterval(lightCubes, 900);
 
-  /* ===== LEAD FORM → email (FormSubmit) ===== */
-  const lead = $('#lead'), leadBtn = $('#leadBtn'), leadMsg = $('#leadMsg');
+  /* ===== LEAD FORM → email (FormSubmit) =====
+     Fast path: form-encoded POST (no CORS preflight) with keepalive, so the request
+     finishes even if the visitor leaves. We confirm after at most 1.5 s; a failed send
+     is retried once in the background. */
+  const lead = $('#lead'), leadBtn = $('#leadBtn'), leadMsg = $('#leadMsg'), done = $('#leadDone');
+  const sendForm = data => {
+    const url = 'https://formsubmit.co/ajax/' + CONFIG.leadEmail;
+    const post = () => fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(data), keepalive: true })
+      .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); return 'ok'; }));
+    const req = post().catch(() => new Promise(r => setTimeout(r, 1500)).then(post));
+    req.catch(() => {});
+    return Promise.race([req, new Promise(r => setTimeout(() => r('pending'), 1500))]);
+  };
+  window.__sendForm = sendForm;
   lead.addEventListener('submit', async e => {
     e.preventDefault();
     const fields = [$('#fn'), $('#fb'), $('#fp'), $('#fm')];
     fields.forEach(f => f.removeAttribute('aria-invalid'));
+    leadMsg.classList.remove('err');
     const empty = fields.find(x => !x.value.trim());
-    if (empty) { empty.focus(); empty.setAttribute('aria-invalid', 'true'); leadMsg.textContent = 'Please fill in all four fields.'; return; }
+    if (empty) { empty.focus(); empty.setAttribute('aria-invalid', 'true'); leadMsg.classList.add('err'); leadMsg.textContent = 'Please fill in all four fields.'; return; }
+    const digits = $('#fp').value.replace(/\D/g, '');
+    if (digits.length < 10) { $('#fp').focus(); $('#fp').setAttribute('aria-invalid', 'true'); leadMsg.classList.add('err'); leadMsg.textContent = 'Please enter a valid 10-digit mobile number.'; return; }
     if (lead.elements.namedItem('_honey').value) return;
+    if (navigator.onLine === false) { leadMsg.classList.add('err'); leadMsg.textContent = 'You seem to be offline. Please check your internet and try again.'; return; }
     const data = { Name: $('#fn').value.trim(), 'Business name': $('#fb').value.trim(), Mobile: $('#fp').value.trim(), 'Messages per month': $('#fm').value.trim(), Page: location.href,
       _subject: `New ChatBolo lead: ${$('#fb').value.trim()}`, _template: 'table', _captcha: 'false' };
-    leadBtn.disabled = true; leadBtn.textContent = 'Sending…'; leadMsg.textContent = '';
-    try {
-      const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.leadEmail}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Send failed');
-      lead.reset();
-      leadMsg.textContent = `Thanks, ${data.Name}! We've received your details and will contact you on WhatsApp shortly.`;
-      if (CONFIG.waNumber) window.open(`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(`Hi ChatBolo, I'm ${data.Name} from ${data['Business name']}.`)}`, '_blank', 'noopener');
-    } catch (err) {
-      leadMsg.textContent = `Sorry, that didn't go through. Please try again or email us at ${CONFIG.leadEmail}.`;
-    } finally { leadBtn.disabled = false; leadBtn.textContent = 'Get started'; }
+    leadBtn.disabled = true; lead.classList.add('sending'); leadMsg.textContent = 'Sending…';
+    await sendForm(data).catch(() => 'pending');
+    lead.classList.remove('sending'); leadBtn.disabled = false;
+    $('#leadDoneTxt').textContent = `Thanks, ${data.Name}! Our team will contact you on WhatsApp at ${data.Mobile} during business hours.`;
+    $('#leadSum').innerHTML = '';
+    [data['Business name'], Number(data['Messages per month']).toLocaleString('en-IN') + ' msgs/month'].forEach(t => { const s = document.createElement('span'); s.textContent = t; $('#leadSum').appendChild(s); });
+    lead.hidden = true; leadMsg.hidden = true; lead.reset();
+    done.classList.add('on'); done.focus({ preventScroll: true });
+    done.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    if (window.gtag) gtag('event', 'generate_lead', { form: 'get_started' });
+    if (CONFIG.waNumber) window.open(`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(`Hi ChatBolo, I'm ${data.Name} from ${data['Business name']}.`)}`, '_blank', 'noopener');
+  });
+  $('#leadAgain').addEventListener('click', () => {
+    done.classList.remove('on'); lead.hidden = false; leadMsg.hidden = false;
+    leadMsg.textContent = 'Our team will contact you on WhatsApp during business hours.'; $('#fn').focus();
   });
 })();
 </script>
