@@ -1,0 +1,25 @@
+# ChatBolo
+
+> ChatBolo is a WhatsApp Business API platform for Indian businesses, built on Meta's official WhatsApp Cloud API. The Starter plan costs ₹500 per month (excl. GST); messages cost ₹0.89 + GST (marketing) or ₹0.19 + GST (utility, authentication, service) each.
+
+## Key facts
+- Price: Starter ₹500/month, no setup fee, billed monthly, cancel anytime. Business plan: custom pricing.
+- Message rates for India (per delivered message, Meta charges included, excl. GST): marketing ₹0.89 + GST; utility, authentication and service ₹0.19 + GST each. All prices exclude 18% GST.
+- Features: abandoned cart auto-messages, AI message agent (Business plan), scheduled and recurring messages, bulk broadcasts, shared team inbox, WhatsApp coexistence, template manager, click-to-WhatsApp ads, API and webhooks, integrations (Shopify, WooCommerce, Google Sheets, Zoho, Pabbly, n8n), analytics and quality-rating alerts.
+- Shopify integration: abandoned cart reminders, order confirmations, COD order verification, shipping and delivery updates, back-in-stock alerts and review requests on WhatsApp, with no code.
+- Industries: e-commerce and D2C, NBFC and fintech, pharma and distributors, clinics and diagnostics, education, real estate.
+
+## Contact
+- Email: support@chatbolo.in
+- Phone / WhatsApp: +91 75068 85458
+- Team: remote, serving businesses across India
+
+## Pages
+- [Home](https://chatbolo.in/): overview, features, pricing, comparison and FAQ
+- [Pricing and Meta rate card](https://chatbolo.in/#pricing)
+- [Comparison with AiSensy, Wati, Interakt, Gallabox, DoubleTick](https://chatbolo.in/#compare)
+- [FAQ](https://chatbolo.in/#faq)
+- [Contact us](https://chatbolo.in/contact.html)
+- [Privacy Policy](https://chatbolo.in/privacy-policy.html)
+- [Terms & Conditions](https://chatbolo.in/terms.html)
+- [Data deletion](https://chatbolo.in/data-deletion.html)
